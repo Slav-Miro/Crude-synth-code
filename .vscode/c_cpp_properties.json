@@ -1,0 +1,17 @@
+{
+  "configurations": [{
+    "name": "Teensy 4.0",
+    "compilerPath": "${env:HOME}/Library/Arduino15/packages/teensy/tools/teensy-compile/15.2.1/arm/bin/arm-none-eabi-g++",
+    "compilerArgs": ["-mcpu=cortex-m7", "-mthumb", "-mfloat-abi=hard", "-mfpu=fpv5-d16"],
+    "includePath": [
+      "${workspaceFolder}/**",
+      "${env:HOME}/Library/Arduino15/packages/teensy/hardware/avr/1.62.0/cores/teensy4",
+      "${env:HOME}/Library/Arduino15/packages/teensy/hardware/avr/1.62.0/libraries/**"
+    ],
+    "defines": ["__IMXRT1062__", "ARDUINO_TEENSY40", "TEENSYDUINO=159", "ARDUINO=10819",
+                "F_CPU=600000000", "USB_SERIAL", "LAYOUT_US_ENGLISH"],
+    "cppStandard": "gnu++17",
+    "intelliSenseMode": "macos-gcc-arm"
+  }],
+  "version": 4
+}

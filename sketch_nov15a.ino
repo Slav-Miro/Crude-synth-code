@@ -1,5 +1,6 @@
 #include <Audio.h>   // only here to confirm the Audio Library is installed
 #include <unistd.h>
+#include "AudioObj.h"
 
 #define POT1 A0
 #define POT2 A1
@@ -24,6 +25,9 @@ void setup() {
   pinMode(POT2, INPUT);
   pinMode(POT3, INPUT);
   Serial.begin(115200);           // USB serial; the baud rate is ignored
+
+  AudioObj audio_obj;
+  audio_obj.debugging_stats();
 }
 
 void loop() {
@@ -35,7 +39,7 @@ void loop() {
   buffer[buffer_index] = t;
   buffer_index++;
   buffer_index = (buffer_index >= BUFFER_SIZE) ? 0 : buffer_index;
-  Serial.printf("%.3f\n", buffer_avg);
+  //Serial.printf("%.3f\n", buffer_avg);
   delay(10);
 
   tone(10, buffer_avg * 2);
