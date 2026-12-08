@@ -1,6 +1,7 @@
 #pragma once
 #include <Arduino.h>
 #include <atomic>
+#include <AudioStream.h>
 
 #define BUTTON1_MASK    0x0001
 #define BUTTON2_MASK    0x0002
@@ -15,9 +16,12 @@
 #define BUTTON11_MASK   0x0400
 #define BUTTON12_MASK   0x0800
 
-class AudioObj{
+class AudioObj : public AudioStream{
     private:
         int BUTTON_ARRAY[12] = {BUTTON1_MASK, BUTTON2_MASK, BUTTON3_MASK, BUTTON4_MASK, BUTTON5_MASK, BUTTON6_MASK, BUTTON7_MASK ,BUTTON8_MASK, BUTTON9_MASK, BUTTON10_MASK, BUTTON11_MASK, BUTTON12_MASK};
+        
+        // Update when have access to TEENSY board...
+        int BUTTON_ARR[12];
         // Pin number for potentiometers input
 
         /*
@@ -40,14 +44,23 @@ class AudioObj{
         // Also top 4 bits will be wave type
         std::atomic<uint16_t> button_presses;
 
+        // Needed by the AudioStream extension
+        uint32_t phase[12] = {0}, delta[12] = {0};
+
         void printBits(uint16_t);
     public:
-        AudioObj();
-        //
+        AudioObj(int *);
         void debugging_stats(){
             Serial.printf("BITMASKS BINARY VALUES\n");
             for (auto i : BUTTON_ARRAY){
                 printBits(i);
             }
         }
+
+
+        virtual void update(void);
+
+
+        // Atomicaly update button values
+        void button_screen();
 };
